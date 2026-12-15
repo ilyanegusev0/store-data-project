@@ -189,7 +189,7 @@ namespace StoreDataProject.Services
             ValidationHelper.EnsureNotEmpty(ref name, "Employee name cannot be empty", nameof(name));
             ValidationHelper.EnsureNotEmpty(ref position, "Employee position cannot be empty", nameof(position));
 
-            if(chiefId.HasValue)
+            if (chiefId.HasValue)
                 GetEmployeeOrThrow(chiefId.Value);
 
             var employee = new Employee(name, position, chiefId);

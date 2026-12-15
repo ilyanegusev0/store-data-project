@@ -1,5 +1,4 @@
 ﻿using StoreDataProject.Data;
-using StoreDataProject.Models;
 
 namespace StoreDataProject.Services
 {
