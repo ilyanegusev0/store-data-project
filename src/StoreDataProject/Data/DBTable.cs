@@ -26,6 +26,16 @@ namespace StoreDataProject.Data
             return Items.Find(row => row.Id == id);
         }
 
+        public bool RemoveById(int id)
+        {
+            var item = GetById(id);
+
+            if (item is null)
+                return false;
+
+            return Items.Remove(item);
+        }
+
         public void ShowItems()
         {
             Console.WriteLine(Name);

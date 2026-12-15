@@ -7,9 +7,9 @@ namespace StoreDataProject.Models
         public int Id { get; set; }
         public string Name { get; set; }
         public string Position { get; set; }
-        public int ChiefId { get; set; }
+        public int? ChiefId { get; set; }
 
-        public Employee(string name, string position, int chiefId)
+        public Employee(string name, string position, int? chiefId = null)
         {
             Name = name;
             Position = position;
