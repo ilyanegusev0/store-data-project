@@ -1,0 +1,195 @@
+<diagram program="umletino" version="15.1"><zoom_level>3</zoom_level><element><id>UMLPackage</id><coordinates><x>771</x><y>174</y><w>57</w><h>69</h></coordinates><panel_attributes>*Interfaces*
+group=group-2</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>771</x><y>252</y><w>93</w><h>120</h></coordinates><panel_attributes>*Data*
+group=group-1</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>576</x><y>708</y><w>177</w><h>36</h></coordinates><panel_attributes>*Utils*
+group=group-0</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>771</x><y>381</y><w>132</w><h>363</h></coordinates><panel_attributes>*Models*
+group=group-6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>576</x><y>387</y><w>177</w><h>312</h></coordinates><panel_attributes>*Services*
+group=group-9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLPackage</id><coordinates><x>576</x><y>351</y><w>177</w><h>27</h></coordinates><panel_attributes>*Presentation*
+group=group-3</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>183</y><w>51</w><h>15</h></coordinates><panel_attributes>*&lt;&lt;interface&gt;&gt; IEntity*
+--
++ Id: int
+group=group-2</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>201</y><w>51</w><h>39</h></coordinates><panel_attributes>*&lt;&lt;interface&gt;&gt; IRepository&lt;T&gt;*
+--
++ Name: string
++ Items: List&lt;T&gt;
+--
++ AddItem(item: T): void
++ GetById(id: int): T?
++ RemoveById(id: int): bool
++ ShowItems(): void
+group=group-2</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>261</y><w>87</w><h>48</h></coordinates><panel_attributes>*DBTable&lt;T&gt;*
+--
+- _idCounter: int = 1
++ Name: string
++ Items: List&lt;T&gt;
+--
++ DBTable(name: string)
++ AddItem(item: T): void
++ GetById(id: int): T?
++ RemoveById(id: int): bool
++ ShowItems(): void
+group=group-1</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>312</y><w>87</w><h>57</h></coordinates><panel_attributes>*DB*
+--
++ Products: DBTable&lt;Product&gt;
++ Categories: DBTable&lt;Category&gt;
++ ProductCategories: DBTable&lt;ProductCategory&gt;
++ Customers: DBTable&lt;Customer&gt;
++ Carts: DBTable&lt;Cart&gt;
++ CartProducts: DBTable&lt;CartProduct&gt;
++ Employees: DBTable&lt;Employee&gt;
++ Orders: DBTable&lt;Order&gt;
++ OrderProducts: DBTable&lt;OrderProduct&gt;
+--
++ DB()
+group=group-1</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>579</x><y>717</y><w>171</w><h>24</h></coordinates><panel_attributes>*&lt;&lt;static&gt;&gt; ValidationHelper*
+--
+_+ EnsureNotEmpty(ref value: string, message: string, paramName: string): void_
+_+ EnsureNonNegative(value: decimal, message: string, paramName: string): void_
+_+ EnsurePositive(value: int, message: string, paramName: string): void_
+group=group-0</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>666</y><w>126</w><h>39</h></coordinates><panel_attributes>*Product*
+--
++ Id: int
++ Name: string
++ Price: decimal
++ Description: string
+--
++ Product(name: string, price: decimal, description: string)
++ ToString(): string
+group=group-6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>465</y><w>126</w><h>30</h></coordinates><panel_attributes>*Category*
+--
++ Id: int
++ Name: string
+--
++ Category(name: string)
++ ToString(): string
+group=group-6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>708</y><w>126</w><h>33</h></coordinates><panel_attributes>*ProductCategory*
+--
++ Id: int
++ ProductId: int
++ CategoryId: int
+--
++ ProductCategory(productId: int, categoryId: int)
++ ToString(): string
+group=group-6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>498</y><w>126</w><h>42</h></coordinates><panel_attributes>*Customer*
+--
++ Id: int
++ Name: string
++ Balance: decimal
+--
++ Customer(name: string)
++ Deposit(amount: decimal): bool
++ Withdraw(amount: decimal): bool
++ ToString(): string
+group=group-6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>390</y><w>126</w><h>30</h></coordinates><panel_attributes>*Cart*
+--
++ Id: int
++ CustomerId: int
+--
++ Cart(customerId: int)
++ ToString(): string
+group=group-6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>423</y><w>126</w><h>39</h></coordinates><panel_attributes>*CartProduct*
+--
++ Id: int
++ CartId: int
++ ProductId: int
++ Quantity: int
+--
++ CartProduct(cartId: int, productId: int, quantity: int = 1)
++ ToString(): string
+group=group-6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>543</y><w>126</w><h>39</h></coordinates><panel_attributes>*Employee*
+--
++ Id: int
++ Name: string
++ Position: string
++ ChiefId: int?
+--
++ Employee(name: string, position: string, chiefId: int? = null)
++ ToString(): string
+group=group-6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>585</y><w>126</w><h>33</h></coordinates><panel_attributes>*Order*
+--
++ Id: int
++ CustomerId: int
++ EmployeeId: int
+--
++ Order(customerId: int, employeeId: int)
++ ToString(): string
+group=group-6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>774</x><y>621</y><w>126</w><h>42</h></coordinates><panel_attributes>*OrderProduct*
+--
++ Id: int
++ OrderId: int
++ ProductId: int
++ Quantity: int
++ Price: decimal
+--
++ OrderProduct(orderId: int, productId: int, quantity: int, price: decimal)
++ ToString(): string
+group=group-6</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>579</x><y>582</y><w>171</w><h>114</h></coordinates><panel_attributes>*StoreService*
+--
++ DB: DB
+--
++ StoreService(db: DB)
++ GetAllProducts(): List&lt;Product&gt;
++ GetProductCategories(productId: int): List&lt;Category&gt;
++ GetProductOrThrow(productId: int): Product
++ AddProduct(name: string, price: decimal, description: string, categoryIds: IEnumerable&lt;int&gt;): void
++ DeleteProduct(productId: int): void
++ UpdateProductName(productId: int, name: string): void
++ UpdateProductPrice(productId: int, price: decimal): void
++ UpdateProductDescription(productId: int, description: string): void
++ AddProductCategory(productId: int, categoryId: int): void
++ RemoveProductCategory(productId: int, categoryId: int): void
++ GetAllCategories(): List&lt;Category&gt;
++ GetCategoryOrThrow(categoryId: int): Category
++ AddCategory(name: string): void
++ GetAllCustomers(): List&lt;Customer&gt;
++ GetCustomerOrThrow(customerId: int): Customer
++ AddCustomer(name: string): void
++ DepositToCustomerBalance(customerId: int, amount: decimal): void
++ WithdrawFromCustomerBalance(customerId: int, amount: decimal): void
++ GetAllEmployees(): List&lt;Employee&gt;
++ GetEmployeeOrThrow(employeeId: int): Employee
++ AddEmployee(name: string, position: string, chiefId: int? = null): void
+group=group-9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>579</x><y>396</y><w>171</w><h>60</h></coordinates><panel_attributes>*CartService*
+--
++ DB: DB
++ StoreService: StoreService
+--
++ CartService(db: DB, storeService: StoreService)
++ GetCartOrThrow(customerId: int): Cart
++ GetCartProductOrThrow(cartId: int, productId: int): CartProduct
++ GetOrCreateCart(customerId: int): Cart
++ GetCartProducts(customerId: int): List&lt;CartProduct&gt;
++ AddProductToCart(customerId: int, productId: int, quantity: int = 1): void
++ RemoveProductFromCart(customerId: int, productId: int): void
++ ClearCart(customerId: int): void
++ UpdateCartProductQuantity(customerId: int, productId: int, quantity: int = 1): void
+group=group-9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>579</x><y>522</y><w>171</w><h>57</h></coordinates><panel_attributes>*OrderService*
+--
++ DB: DB
++ StoreService: StoreService
++ CartService: CartService
+--
++ OrderService(db: DB, storeService: StoreService, cartService: CartService)
++ GetAllOrders(): List&lt;Order&gt;
++ GetOrderProductsOrThrow(orderId: int): List&lt;OrderProduct&gt;
++ GetEmployeeOrdersOrThrow(employeeId: int): List&lt;Order&gt;
++ GetOrderOrThrow(orderId: int): Order
++ GetCustomerOrdersOrThrow(customerId: int): List&lt;Order&gt;
++ CreateOrder(customerId: int, employeeId: int): Order
+group=group-9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>579</x><y>459</y><w>171</w><h>60</h></coordinates><panel_attributes>*ReportService*
+--
++ StoreService: StoreService
++ OrderService: OrderService
+--
++ ReportService(storeService: StoreService, orderService: OrderService)
++ DisplayReport(): void
++ DisplayProducts(): void
++ DisplayCustomers(): void
++ DisplayEmployees(): void
++ DisplayOrders(): void
++ PrintHeader(title: string): void
++ PrintSeparator(): void
++ PrintList&lt;T&gt;(items: IEnumerable&lt;T&gt;): void
+group=group-9</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>579</x><y>360</y><w>171</w><h>15</h></coordinates><panel_attributes>*Program*
+--
+_- Main(args: string[]): void_
+group=group-3</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>765</x><y>183</y><w>15</w><h>216</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>30;10;10;10;10;700;30;700</additional_attributes></element><element><id>Relation</id><coordinates><x>765</x><y>183</y><w>15</w><h>249</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>30;10;10;10;10;810;30;810</additional_attributes></element><element><id>Relation</id><coordinates><x>765</x><y>183</y><w>15</w><h>291</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>30;10;10;10;10;950;30;950</additional_attributes></element><element><id>Relation</id><coordinates><x>765</x><y>183</y><w>15</w><h>324</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>30;10;10;10;10;1060;30;1060</additional_attributes></element><element><id>Relation</id><coordinates><x>765</x><y>183</y><w>15</w><h>369</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>30;10;10;10;10;1210;30;1210</additional_attributes></element><element><id>Relation</id><coordinates><x>765</x><y>183</y><w>15</w><h>411</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>30;10;10;10;10;1350;30;1350</additional_attributes></element><element><id>Relation</id><coordinates><x>765</x><y>183</y><w>15</w><h>447</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>30;10;10;10;10;1470;30;1470</additional_attributes></element><element><id>Relation</id><coordinates><x>765</x><y>183</y><w>15</w><h>492</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>30;10;10;10;10;1620;30;1620</additional_attributes></element><element><id>Relation</id><coordinates><x>765</x><y>183</y><w>15</w><h>534</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>30;10;10;10;10;1760;30;1760</additional_attributes></element><element><id>Relation</id><coordinates><x>762</x><y>201</y><w>18</w><h>69</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>40;10;10;10;10;210;40;210</additional_attributes></element><element><id>Relation</id><coordinates><x>858</x><y>261</y><w>15</w><h>60</h></coordinates><panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes><additional_attributes>10;10;30;10;30;180;10;180</additional_attributes></element><element><id>Relation</id><coordinates><x>570</x><y>396</y><w>15</w><h>330</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>30;1080;10;1080;10;10;30;10</additional_attributes></element><element><id>Relation</id><coordinates><x>570</x><y>582</y><w>15</w><h>144</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>30;460;10;460;10;10;30;10</additional_attributes></element><element><id>Relation</id><coordinates><x>897</x><y>666</y><w>15</w><h>51</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;150;30;150;30;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>897</x><y>465</y><w>15</w><h>252</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;820;30;820;30;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>897</x><y>390</y><w>18</w><h>117</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;10;40;10;40;370;10;370</additional_attributes></element><element><id>Relation</id><coordinates><x>897</x><y>423</y><w>21</w><h>255</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;10;50;10;50;830;10;830</additional_attributes></element><element><id>Relation</id><coordinates><x>897</x><y>498</y><w>18</w><h>96</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;300;40;300;40;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>897</x><y>543</y><w>24</w><h>54</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;160;60;160;60;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>897</x><y>591</y><w>18</w><h>12</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;20;40;20;40;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>897</x><y>597</y><w>18</w><h>33</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;90;40;90;40;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>897</x><y>624</y><w>18</w><h>57</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;10;40;10;40;170;10;170</additional_attributes></element><element><id>Relation</id><coordinates><x>747</x><y>312</y><w>33</w><h>282</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>90;10;60;10;60;920;10;920</additional_attributes></element><element><id>Relation</id><coordinates><x>747</x><y>312</y><w>33</w><h>99</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>90;10;60;10;60;310;10;310</additional_attributes></element><element><id>Relation</id><coordinates><x>747</x><y>312</y><w>33</w><h>225</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>90;10;60;10;60;730;10;730</additional_attributes></element><element><id>Relation</id><coordinates><x>747</x><y>399</y><w>21</w><h>192</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;620;50;620;50;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>747</x><y>525</y><w>21</w><h>66</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;200;50;200;50;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>747</x><y>396</y><w>18</w><h>135</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;10;40;10;40;430;10;430</additional_attributes></element><element><id>Relation</id><coordinates><x>747</x><y>459</y><w>21</w><h>132</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;420;50;420;50;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>747</x><y>462</y><w>15</w><h>78</h></coordinates><panel_attributes>lt=&lt;-</panel_attributes><additional_attributes>10;240;30;240;30;10;10;10</additional_attributes></element><element><id>Relation</id><coordinates><x>747</x><y>315</y><w>33</w><h>54</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>90;10;40;10;40;160;10;160</additional_attributes></element><element><id>Relation</id><coordinates><x>567</x><y>360</y><w>18</w><h>48</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>40;140;10;140;10;10;40;10</additional_attributes></element><element><id>Relation</id><coordinates><x>567</x><y>360</y><w>18</w><h>108</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>40;340;10;340;10;10;40;10</additional_attributes></element><element><id>Relation</id><coordinates><x>567</x><y>360</y><w>18</w><h>171</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>40;550;10;550;10;10;40;10</additional_attributes></element><element><id>Relation</id><coordinates><x>567</x><y>360</y><w>18</w><h>234</h></coordinates><panel_attributes>lt=&lt;.</panel_attributes><additional_attributes>40;760;10;760;10;10;40;10</additional_attributes></element></diagram>
