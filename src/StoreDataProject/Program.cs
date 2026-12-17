@@ -19,9 +19,9 @@ namespace StoreDataProject
             // Services
 
             var storeService = new StoreService(db);
-            var reportService = new ReportService(db);
             var cartService = new CartService(db, storeService);
             var orderService = new OrderService(db, storeService, cartService);
+            var reportService = new ReportService(storeService, orderService);
 
             // Categories
 
@@ -31,9 +31,9 @@ namespace StoreDataProject
 
             // Products
 
-            storeService.AddProduct("Apple iPhone 17", 43169, "Ноутбуки серії Lenovo LOQ 15AHP10 середнього цінового сегменту з високою продуктивністю.", [2, 3]);
-            storeService.AddProduct("Lenovo LOQ 15AHP10", 51099, "Глобальна версія примітного китайського смартфона Xiaomi Redmi Turbo 5 Max, що представляє сильний середній клас мобільних пристроїв.", [1]);
-            storeService.AddProduct("Poco X8 Pro Max", 21815, "Базова версія iPhone 17-го покоління, представлена у 2025 році.", [1, 3]);
+            storeService.AddProduct("Apple iPhone 17", 43169, "Базова версія iPhone 17-го покоління, представлена у 2025 році.", [1]);
+            storeService.AddProduct("Lenovo LOQ 15AHP10", 51099, "Ноутбуки серії Lenovo LOQ 15AHP10 середнього цінового сегменту з високою продуктивністю.", [2, 3]);
+            storeService.AddProduct("Poco X8 Pro Max", 21815, "Глобальна версія примітного китайського смартфона Xiaomi Redmi Turbo 5 Max, що представляє сильний середній клас мобільних пристроїв.", [1, 3]);
 
             // Customers
 

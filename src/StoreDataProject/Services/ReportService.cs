@@ -1,14 +1,14 @@
-﻿using StoreDataProject.Data;
-
-namespace StoreDataProject.Services
+﻿namespace StoreDataProject.Services
 {
     public class ReportService
     {
-        public DB DB { get; set; }
+        public StoreService StoreService { get; set; }
+        public OrderService OrderService { get; set; }
 
-        public ReportService(DB db)
+        public ReportService(StoreService storeService, OrderService orderService)
         {
-            DB = db;
+            StoreService = storeService;
+            OrderService = orderService;
         }
 
         public void DisplayReport()
@@ -32,18 +32,14 @@ namespace StoreDataProject.Services
 
         public void DisplayProducts()
         {
-            Console.WriteLine($"PRODUCTS ({DB.Products.Items.Count} items):");
+            var products = StoreService.GetAllProducts();
+
+            Console.WriteLine($"PRODUCTS ({products.Count} items):");
             PrintSeparator();
 
-            foreach (var product in DB.Products.Items)
+            foreach (var product in products)
             {
-                var categoryIds = DB.ProductCategories.Items
-                    .Where(pc => pc.ProductId == product.Id)
-                    .Select(pc => pc.CategoryId)
-                    .ToHashSet();
-
-                var categories = DB.Categories.Items
-                    .Where(c => categoryIds.Contains(c.Id))
+                var categories = StoreService.GetProductCategories(product.Id)
                     .Select(c => c.Name)
                     .ToList();
 
@@ -62,14 +58,14 @@ namespace StoreDataProject.Services
 
         public void DisplayCustomers()
         {
-            Console.WriteLine($"CUSTOMERS ({DB.Customers.Items.Count} items):");
+            var customers = StoreService.GetAllCustomers();
+
+            Console.WriteLine($"CUSTOMERS ({customers.Count} items):");
             PrintSeparator();
 
-            foreach (var customer in DB.Customers.Items)
+            foreach (var customer in customers)
             {
-                var orders = DB.Orders.Items
-                    .Where(o => o.CustomerId == customer.Id)
-                    .ToList();
+                var orders = OrderService.GetCustomerOrdersOrThrow(customer.Id);
 
                 PrintHeader($"{customer.Name}[{customer.Id}]");
                 Console.WriteLine($"Balance: ₴{customer.Balance:F2}");
@@ -83,18 +79,18 @@ namespace StoreDataProject.Services
 
         public void DisplayEmployees()
         {
-            Console.WriteLine($"EMPLOYEES ({DB.Employees.Items.Count} items):");
+            var employees = StoreService.GetAllEmployees();
+
+            Console.WriteLine($"EMPLOYEES ({employees.Count} items):");
             PrintSeparator();
 
-            foreach (var employee in DB.Employees.Items)
+            foreach (var employee in employees)
             {
                 var chief = employee.ChiefId.HasValue
-                    ? DB.Employees.GetById(employee.ChiefId.Value)
+                    ? StoreService.GetEmployeeOrThrow(employee.ChiefId.Value)
                     : null;
 
-                var orders = DB.Orders.Items
-                    .Where(o => o.EmployeeId == employee.Id)
-                    .ToList();
+                var orders = OrderService.GetEmployeeOrdersOrThrow(employee.Id);
 
                 PrintHeader($"{employee.Name}[{employee.Id}]");
                 Console.WriteLine($"Position: {employee.Position}");
@@ -109,17 +105,17 @@ namespace StoreDataProject.Services
 
         public void DisplayOrders()
         {
-            Console.WriteLine($"ORDERS ({DB.Orders.Items.Count} items):");
+            var orders = OrderService.GetAllOrders();
+
+            Console.WriteLine($"ORDERS ({orders.Count} items):");
             PrintSeparator();
 
-            foreach (var order in DB.Orders.Items)
+            foreach (var order in orders)
             {
-                var customer = DB.Customers.GetById(order.CustomerId);
-                var employee = DB.Employees.GetById(order.EmployeeId);
+                var customer = StoreService.GetCustomerOrThrow(order.CustomerId);
+                var employee = StoreService.GetEmployeeOrThrow(order.EmployeeId);
 
-                var orderProducts = DB.OrderProducts.Items
-                    .Where(op => op.OrderId == order.Id)
-                    .ToList();
+                var orderProducts = OrderService.GetOrderProductsOrThrow(order.Id);
 
                 PrintHeader($"Order #{order.Id}");
                 Console.WriteLine($"Customer: {customer.Name}[{customer.Id}]");

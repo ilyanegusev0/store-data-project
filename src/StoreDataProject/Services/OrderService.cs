@@ -16,6 +16,29 @@ namespace StoreDataProject.Services
             CartService = cartService;
         }
 
+        public List<Order> GetAllOrders()
+        {
+            return DB.Orders.Items.ToList();
+        }
+
+        public List<OrderProduct> GetOrderProductsOrThrow(int orderId)
+        {
+            GetOrderOrThrow(orderId);
+
+            return DB.OrderProducts.Items
+                .Where(op => op.OrderId == orderId)
+                .ToList();
+        }
+
+        public List<Order> GetEmployeeOrdersOrThrow(int employeeId)
+        {
+            StoreService.GetEmployeeOrThrow(employeeId);
+
+            return DB.Orders.Items
+                .Where(o => o.EmployeeId == employeeId)
+                .ToList();
+        }
+
         public Order GetOrderOrThrow(int orderId)
         {
             var order = DB.Orders.GetById(orderId);

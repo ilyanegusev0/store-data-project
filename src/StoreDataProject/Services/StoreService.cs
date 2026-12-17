@@ -15,6 +15,25 @@ namespace StoreDataProject.Services
 
         // PRODUCTS
 
+        public List<Product> GetAllProducts()
+        {
+            return DB.Products.Items.ToList();
+        }
+
+        public List<Category> GetProductCategories(int productId)
+        {
+            GetProductOrThrow(productId);
+
+            var categoryIds = DB.ProductCategories.Items
+                .Where(pc => pc.ProductId == productId)
+                .Select(pc => pc.CategoryId)
+                .ToHashSet();
+
+            return DB.Categories.Items
+                .Where(c => categoryIds.Contains(c.Id))
+                .ToList();
+        }
+
         public Product GetProductOrThrow(int productId)
         {
             var product = DB.Products.GetById(productId);
@@ -84,6 +103,8 @@ namespace StoreDataProject.Services
             product.Description = description;
         }
 
+        // PRODUCT CATEGORIES
+
         public void AddProductCategory(int productId, int categoryId)
         {
             var product = GetProductOrThrow(productId);
@@ -114,6 +135,11 @@ namespace StoreDataProject.Services
 
         // CATEGORIES
 
+        public List<Category> GetAllCategories()
+        {
+            return DB.Categories.Items.ToList();
+        }
+
         public Category GetCategoryOrThrow(int categoryId)
         {
             var category = DB.Categories.GetById(categoryId);
@@ -136,6 +162,11 @@ namespace StoreDataProject.Services
         }
 
         // CUSTOMERS
+
+        public List<Customer> GetAllCustomers()
+        {
+            return DB.Customers.Items.ToList();
+        }
 
         public Customer GetCustomerOrThrow(int customerId)
         {
@@ -173,6 +204,11 @@ namespace StoreDataProject.Services
 
 
         // EMPLOYEES
+
+        public List<Employee> GetAllEmployees()
+        {
+            return DB.Employees.Items.ToList();
+        }
 
         public Employee GetEmployeeOrThrow(int employeeId)
         {
